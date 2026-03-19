@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
 import { Users, Clock, Cpu } from "lucide-react";
 import doctorImage from "@/assets/doctor-portrait.png";
+import { clinic } from "@/data/clinic";
 
 const stats = [
-  { icon: Users, value: "5000+", label: "Happy Patients" },
-  { icon: Clock, value: "10+", label: "Years Experience" },
-  { icon: Cpu, value: "Latest", label: "Modern Equipment" },
+  { icon: Users, value: "8,000+", label: "Patients Treated" },
+  { icon: Clock, value: "12+", label: "Years in Practice" },
+  { icon: Cpu, value: "Digital", label: "Scans and Imaging" },
 ];
 
 const DoctorSection = () => {
@@ -24,13 +25,13 @@ const DoctorSection = () => {
               <div className="w-72 h-72 md:w-80 md:h-80 rounded-2xl overflow-hidden bg-primary/5 shadow-xl">
                 <img
                   src={doctorImage}
-                  alt="Dr. James Mitchell, Lead Dentist at SmileCraft Dental"
+                  alt={`${clinic.doctor.name}, ${clinic.doctor.role} at ${clinic.name}`}
                   className="w-full h-full object-cover object-top"
                   loading="lazy"
                 />
               </div>
               <div className="absolute -bottom-4 -right-4 bg-primary text-primary-foreground px-4 py-2 rounded-xl text-sm font-semibold shadow-lg">
-                Lead Dentist
+                {clinic.doctor.role}
               </div>
             </div>
           </motion.div>
@@ -41,13 +42,9 @@ const DoctorSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-2">Dr. James Mitchell</h2>
-            <p className="text-primary font-medium mb-6">DDS, FAGD — Cosmetic & Restorative Dentistry</p>
-            <p className="text-muted-foreground mb-8 max-w-md">
-              With over a decade of experience in advanced dental procedures, Dr. Mitchell combines 
-              cutting-edge technology with a patient-first philosophy. His approach emphasizes comfort, 
-              precision, and lasting results.
-            </p>
+            <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-2">{clinic.doctor.name}</h2>
+            <p className="text-primary font-medium mb-6">{clinic.doctor.credentials}</p>
+            <p className="text-muted-foreground mb-8 max-w-md">{clinic.doctor.bio}</p>
 
             <div className="grid grid-cols-3 gap-4">
               {stats.map(({ icon: Icon, value, label }) => (

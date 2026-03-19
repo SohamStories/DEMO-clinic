@@ -43,8 +43,8 @@ const IntakeForm = () => {
   const onSubmit = (data: IntakeFormData) => {
     console.log("Intake form submitted:", data);
     toast({
-      title: "Intake Form Submitted ✓",
-      description: "We've received your information. Our team will review it before your appointment.",
+      title: "Form submitted successfully",
+      description: "We've received your details and will review them before your clinic visit.",
     });
   };
 
@@ -63,15 +63,14 @@ const IntakeForm = () => {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4">Digital Patient Intake</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4">Patient Registration Form</h2>
           <p className="text-muted-foreground max-w-lg mx-auto">
-            Complete your intake form online for a faster, smoother visit.
+            Fill in your details online for a faster check-in at the clinic.
           </p>
         </motion.div>
 
         <div className="max-w-xl mx-auto">
           <div className="p-8 bg-card rounded-2xl shadow-lg border border-border">
-            {/* Step indicator */}
             <div className="flex gap-2 mb-8">
               {Array.from({ length: totalSteps }).map((_, i) => (
                 <div
@@ -85,7 +84,7 @@ const IntakeForm = () => {
               <AnimatePresence mode="wait">
                 {step === 1 && (
                   <motion.div key="step1" variants={slideVariants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.3 }}>
-                    <h3 className="text-xl font-semibold text-secondary mb-6">Personal Information</h3>
+                    <h3 className="text-xl font-semibold text-secondary mb-6">Personal Details</h3>
                     <div className="space-y-4">
                       <div>
                         <Label htmlFor="intake-name">Full Name</Label>
@@ -98,7 +97,7 @@ const IntakeForm = () => {
                         {errors.email && <p className="text-xs text-destructive mt-1">{errors.email.message}</p>}
                       </div>
                       <div>
-                        <Label htmlFor="intake-phone">Phone</Label>
+                        <Label htmlFor="intake-phone">Mobile Number</Label>
                         <Input id="intake-phone" {...register("phone")} className="mt-1" />
                         {errors.phone && <p className="text-xs text-destructive mt-1">{errors.phone.message}</p>}
                       </div>
@@ -144,16 +143,16 @@ const IntakeForm = () => {
 
                 {step === 3 && (
                   <motion.div key="step3" variants={slideVariants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.3 }}>
-                    <h3 className="text-xl font-semibold text-secondary mb-6">Insurance Details</h3>
+                    <h3 className="text-xl font-semibold text-secondary mb-6">Payment and Cover Details</h3>
                     <div className="space-y-4">
                       <div>
-                        <Label htmlFor="intake-insurance">Insurance Provider</Label>
-                        <Input id="intake-insurance" placeholder="e.g. Blue Cross" {...register("insuranceProvider")} className="mt-1" />
+                        <Label htmlFor="intake-insurance">Insurance Provider / Corporate Cover</Label>
+                        <Input id="intake-insurance" placeholder="e.g. Star Health or employer plan" {...register("insuranceProvider")} className="mt-1" />
                         {errors.insuranceProvider && <p className="text-xs text-destructive mt-1">{errors.insuranceProvider.message}</p>}
                       </div>
                       <div>
-                        <Label htmlFor="intake-policy">Policy Number</Label>
-                        <Input id="intake-policy" placeholder="e.g. BC-123456" {...register("policyNumber")} className="mt-1" />
+                        <Label htmlFor="intake-policy">Policy or Member ID</Label>
+                        <Input id="intake-policy" placeholder="Enter your policy or member ID" {...register("policyNumber")} className="mt-1" />
                         {errors.policyNumber && <p className="text-xs text-destructive mt-1">{errors.policyNumber.message}</p>}
                       </div>
                     </div>
@@ -162,7 +161,7 @@ const IntakeForm = () => {
                         Back
                       </Button>
                       <Button type="submit" variant="hero" className="flex-1" size="lg">
-                        Submit Intake Form
+                        Submit Registration
                       </Button>
                     </div>
                   </motion.div>

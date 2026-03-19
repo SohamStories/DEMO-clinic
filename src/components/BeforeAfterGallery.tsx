@@ -5,8 +5,8 @@ import ba4 from "@/assets/before-after-4.jpg";
 
 const transformations = [
   { image: ba1, procedure: "Whitening + Veneers", description: "Discolored teeth transformed into a bright, aligned smile" },
-  { image: ba2, procedure: "Invisible Aligners", description: "Crowded teeth corrected for a straight, confident smile" },
-  { image: ba4, procedure: "Professional Whitening", description: "Stained teeth restored to a brilliant white" },
+  { image: ba2, procedure: "Clear Aligners", description: "Crowded teeth corrected for a straight, confident smile" },
+  { image: ba4, procedure: "Smile Whitening", description: "Stained teeth restored to a cleaner, brighter look" },
 ];
 
 const BeforeAfterGallery = () => {
@@ -21,7 +21,7 @@ const BeforeAfterGallery = () => {
         >
           <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4">Smile Transformations</h2>
           <p className="text-muted-foreground max-w-lg mx-auto">
-            Real results from our advanced dental procedures.
+            Real smile improvements from treatments planned at our Bengaluru clinic.
           </p>
         </motion.div>
 
@@ -37,7 +37,7 @@ const BeforeAfterGallery = () => {
             >
               <img
                 src={t.image}
-                alt={`Before and after ${t.procedure} at SmileCraft Dental`}
+                alt={`Before and after ${t.procedure} at SmileCraft Dental Studio`}
                 className="w-full h-56 object-cover"
                 loading="lazy"
               />

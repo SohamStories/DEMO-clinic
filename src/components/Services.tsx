@@ -4,23 +4,23 @@ import { Sparkles, CircleDot, Smile, HeartPulse } from "lucide-react";
 const services = [
   {
     icon: Sparkles,
-    title: "Teeth Whitening",
-    description: "Professional-grade whitening treatments that deliver dramatic results in a single visit.",
+    title: "Smile Whitening",
+    description: "Safe in-clinic whitening to lift stains from tea, coffee, and everyday food habits.",
   },
   {
     icon: CircleDot,
     title: "Dental Implants",
-    description: "Permanent tooth replacement with titanium implants that look and feel natural.",
+    description: "Long-lasting tooth replacement planned with digital scans for stability and natural function.",
   },
   {
     icon: Smile,
-    title: "Braces & Aligners",
-    description: "Invisible aligners and modern braces tailored for every age and lifestyle.",
+    title: "Braces and Clear Aligners",
+    description: "Orthodontic solutions for school students, working professionals, and adult smile corrections.",
   },
   {
     icon: HeartPulse,
-    title: "Root Canal Treatment",
-    description: "Pain-free root canal therapy using advanced rotary instruments and digital imaging.",
+    title: "Root Canal and Pain Relief",
+    description: "Fast diagnosis and gentle treatment for infected teeth, swelling, and sudden dental pain.",
   },
 ];
 
@@ -35,9 +35,9 @@ const Services = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4">Specialized Care</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4">Dental Treatments We Offer</h2>
           <p className="text-muted-foreground max-w-lg mx-auto">
-            Comprehensive dental services delivered with precision technology and a gentle touch.
+            Practical, modern treatments designed for busy Indian families, professionals, and kids.
           </p>
         </motion.div>
 

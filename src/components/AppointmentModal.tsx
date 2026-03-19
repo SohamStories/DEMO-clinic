@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,10 +9,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, X } from "lucide-react";
+import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { toast } from "@/hooks/use-toast";
+import { clinic } from "@/data/clinic";
 
 const appointmentSchema = z.object({
   fullName: z.string().trim().min(2, "Name is required").max(100),
@@ -30,12 +30,19 @@ interface AppointmentModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
-const timeSlots = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
+const timeSlots = ["9:00 AM", "10:30 AM", "12:00 PM", "1:30 PM", "3:00 PM", "4:30 PM", "6:00 PM", "7:00 PM"];
 
 const AppointmentModal = ({ open, onOpenChange }: AppointmentModalProps) => {
   const [date, setDate] = useState<Date>();
 
-  const { register, handleSubmit, setValue, watch, formState: { errors }, reset } = useForm<AppointmentForm>({
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    formState: { errors },
+    reset,
+  } = useForm<AppointmentForm>({
     resolver: zodResolver(appointmentSchema),
   });
 
@@ -43,11 +50,10 @@ const AppointmentModal = ({ open, onOpenChange }: AppointmentModalProps) => {
   const selectedTime = watch("time");
 
   const onSubmit = (data: AppointmentForm) => {
-    // Mock API submission
     console.log("Appointment submitted:", data);
     toast({
-      title: "Appointment Secured! ✓",
-      description: `We've reserved your ${data.service} appointment for ${format(data.date, "PPP")} at ${data.time}.`,
+      title: "Appointment request received",
+      description: `${clinic.name} has reserved your ${data.service} visit request for ${format(data.date, "PPP")} at ${data.time}.`,
     });
     reset();
     setDate(undefined);
@@ -58,19 +64,19 @@ const AppointmentModal = ({ open, onOpenChange }: AppointmentModalProps) => {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-secondary">Secure My Timeslot</DialogTitle>
+          <DialogTitle className="text-2xl font-bold text-secondary">Book Your Visit</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 mt-4">
           <div>
             <Label htmlFor="fullName">Full Name</Label>
-            <Input id="fullName" placeholder="John Doe" {...register("fullName")} className="mt-1" />
+            <Input id="fullName" placeholder="Enter your full name" {...register("fullName")} className="mt-1" />
             {errors.fullName && <p className="text-xs text-destructive mt-1">{errors.fullName.message}</p>}
           </div>
 
           <div>
             <Label htmlFor="phone">Phone Number</Label>
-            <Input id="phone" placeholder="+1 (555) 000-0000" {...register("phone")} className="mt-1" />
+            <Input id="phone" placeholder="+91 98765 43210" {...register("phone")} className="mt-1" />
             {errors.phone && <p className="text-xs text-destructive mt-1">{errors.phone.message}</p>}
           </div>
 
@@ -78,13 +84,13 @@ const AppointmentModal = ({ open, onOpenChange }: AppointmentModalProps) => {
             <Label>Service Category</Label>
             <Select onValueChange={(v) => setValue("service", v)} value={selectedService}>
               <SelectTrigger className="mt-1">
-                <SelectValue placeholder="Select a service" />
+                <SelectValue placeholder="Select a treatment" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="General Checkup">General Checkup</SelectItem>
+                <SelectItem value="Dental Check-up and Cleaning">Dental Check-up and Cleaning</SelectItem>
                 <SelectItem value="Braces / Aligners">Braces / Aligners</SelectItem>
                 <SelectItem value="Root Canal">Root Canal</SelectItem>
-                <SelectItem value="Teeth Whitening">Teeth Whitening</SelectItem>
+                <SelectItem value="Smile Whitening">Smile Whitening</SelectItem>
                 <SelectItem value="Dental Implants">Dental Implants</SelectItem>
               </SelectContent>
             </Select>
@@ -97,14 +103,17 @@ const AppointmentModal = ({ open, onOpenChange }: AppointmentModalProps) => {
               <PopoverTrigger asChild>
                 <Button variant="outline" className={cn("w-full mt-1 justify-start text-left font-normal", !date && "text-muted-foreground")}>
                   <CalendarIcon className="mr-2 h-4 w-4" />
-                  {date ? format(date, "PPP") : "Pick a date"}
+                  {date ? format(date, "PPP") : "Choose a date"}
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0" align="start">
                 <Calendar
                   mode="single"
                   selected={date}
-                  onSelect={(d) => { setDate(d); if (d) setValue("date", d); }}
+                  onSelect={(d) => {
+                    setDate(d);
+                    if (d) setValue("date", d);
+                  }}
                   disabled={(d) => d < new Date()}
                   initialFocus
                   className="pointer-events-auto"
@@ -118,11 +127,13 @@ const AppointmentModal = ({ open, onOpenChange }: AppointmentModalProps) => {
             <Label>Preferred Time</Label>
             <Select onValueChange={(v) => setValue("time", v)} value={selectedTime}>
               <SelectTrigger className="mt-1">
-                <SelectValue placeholder="Select a time" />
+                <SelectValue placeholder="Choose a time slot" />
               </SelectTrigger>
               <SelectContent>
                 {timeSlots.map((t) => (
-                  <SelectItem key={t} value={t}>{t}</SelectItem>
+                  <SelectItem key={t} value={t}>
+                    {t}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -130,7 +141,7 @@ const AppointmentModal = ({ open, onOpenChange }: AppointmentModalProps) => {
           </div>
 
           <Button type="submit" variant="hero" className="w-full" size="lg">
-            Secure My Timeslot
+            Confirm Booking Request
           </Button>
         </form>
       </DialogContent>

@@ -3,26 +3,26 @@ import { Star } from "lucide-react";
 
 const testimonials = [
   {
-    name: "Sarah Johnson",
-    text: "SmileCraft completely transformed my smile. The entire experience was painless and the staff was incredibly welcoming.",
+    name: "Priya Sharma",
+    text: "I came in for sensitivity and whitening before my wedding. The team explained every step clearly and the results looked natural in photos.",
     rating: 5,
-    procedure: "Teeth Whitening",
+    procedure: "Smile Whitening",
   },
   {
-    name: "Michael Chen",
-    text: "I was terrified of the dentist until I visited Dr. Mitchell. Now I actually look forward to my appointments!",
+    name: "Rohit Verma",
+    text: "I had a painful toothache on a weekday evening and got treatment the same day. The root canal was much smoother than I expected.",
     rating: 5,
     procedure: "Root Canal",
   },
   {
-    name: "Emily Rodriguez",
-    text: "The invisible aligners changed my life. Professional, efficient, and the results speak for themselves.",
+    name: "Ayesha Khan",
+    text: "My aligner journey was well planned around my office schedule, and the follow-ups were always on time. I finally smile confidently.",
     rating: 5,
     procedure: "Aligners",
   },
   {
-    name: "David Kim",
-    text: "Best dental implant experience. The technology they use is truly state-of-the-art. Highly recommend.",
+    name: "Sandeep Nair",
+    text: "My father got implants here and the whole process felt organized, caring, and transparent from consultation to final fitting.",
     rating: 5,
     procedure: "Dental Implants",
   },
@@ -38,9 +38,9 @@ const Testimonials = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4">Patient Stories</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4">What Our Patients Say</h2>
           <p className="text-muted-foreground max-w-lg mx-auto">
-            Real experiences from real patients who trust SmileCraft with their smiles.
+            Feedback from patients and families who trust SmileCraft for everyday and advanced dental care.
           </p>
         </motion.div>
 

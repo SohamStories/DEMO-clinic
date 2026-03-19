@@ -3,18 +3,18 @@ import { ArrowRight } from "lucide-react";
 
 const posts = [
   {
-    title: "Post-Root Canal Care: What You Need to Know",
-    excerpt: "Essential tips for a smooth recovery after your root canal treatment, from diet to pain management.",
+    title: "What to Eat After a Root Canal in the First 48 Hours",
+    excerpt: "Simple food choices, pain-control tips, and aftercare advice for a comfortable recovery.",
     category: "Recovery",
   },
   {
-    title: "Benefits of Modern Braces & Invisible Aligners",
-    excerpt: "Discover how today's orthodontic solutions offer faster results with maximum comfort.",
+    title: "Braces or Clear Aligners: Which Option Fits Your Routine?",
+    excerpt: "A practical comparison for students, professionals, and adults planning orthodontic treatment.",
     category: "Orthodontics",
   },
   {
-    title: "How to Maintain Oral Hygiene Between Visits",
-    excerpt: "Daily habits that make a real difference in your long-term dental health and smile.",
+    title: "Why Bengaluru Families Should Not Delay Preventive Dental Visits",
+    excerpt: "How regular cleanings and check-ups help avoid costly treatments later.",
     category: "Prevention",
   },
 ];
@@ -29,9 +29,9 @@ const BlogSection = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4">Dental Insights</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-4">Oral Health Tips</h2>
           <p className="text-muted-foreground max-w-lg mx-auto">
-            Expert guidance to help you make informed decisions about your dental health.
+            Useful guidance from the clinic to help you make better decisions between appointments.
           </p>
         </motion.div>
 
